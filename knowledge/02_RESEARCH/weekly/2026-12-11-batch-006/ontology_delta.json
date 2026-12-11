@@ -1,0 +1,61 @@
+{
+  "schema_version": "0.6.0-candidate",
+  "extends": "../2026-12-11-batch-005/ontology_delta.json",
+  "nodes": [
+    "felt_state",
+    "display_state",
+    "display_goal",
+    "emotional_intensity",
+    "perceived_emotion",
+    "stimulus",
+    "appraisal",
+    "knowledge_state",
+    "communicative_unit",
+    "gesture_function",
+    "referent",
+    "partner_response"
+  ],
+  "relations": [
+    "feels",
+    "displays",
+    "conceals",
+    "reveals_to",
+    "appraises",
+    "perceives",
+    "responds_to",
+    "illustrates",
+    "refers_to",
+    "contrasts_with",
+    "suppresses"
+  ],
+  "fields": {
+    "internal_state": "nullable if unknown",
+    "public_display": "independent",
+    "intensity": "relative to baseline; not a numeric prescription",
+    "audience_knowledge": "explicit reveal/ambiguity",
+    "observer_knowledge": "per character",
+    "gesture_function": [
+      "beat",
+      "illustrative",
+      "deictic",
+      "social",
+      "self_regulatory",
+      "none",
+      "unknown"
+    ],
+    "gesture_optional": "boolean",
+    "response_mode": [
+      "deliberate",
+      "reflexive",
+      "prepared",
+      "unknown"
+    ]
+  },
+  "constraints": [
+    "emotion is not action",
+    "display need not equal internal state",
+    "a gesture is not evidence of a unique private state",
+    "actor may not access offscreen information except via established channel",
+    "preserve existing event and contact contracts"
+  ]
+}

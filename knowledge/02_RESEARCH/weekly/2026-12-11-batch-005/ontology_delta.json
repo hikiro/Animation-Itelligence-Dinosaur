@@ -1,0 +1,43 @@
+{
+  "schema_version": "0.5.0-candidate",
+  "extends": "../2026-12-11-repair/ontology_delta.json",
+  "nodes": [
+    "participant",
+    "prop",
+    "ownership_state",
+    "interaction_event",
+    "body_local_joint_axis",
+    "required_event",
+    "evidence_observation"
+  ],
+  "relations": [
+    "acts_on",
+    "receives",
+    "owns_before",
+    "owns_after",
+    "contacts",
+    "occludes",
+    "reappears_as",
+    "protects",
+    "satisfies",
+    "violates"
+  ],
+  "event_contract": {
+    "id": "stable",
+    "actor": "entity id",
+    "target": "optional entity id",
+    "object": "optional prop id",
+    "preconditions": "typed state",
+    "postconditions": "typed state",
+    "required": "boolean",
+    "observation": "pass/fail/unknown/not_applicable",
+    "evidence_ref": "required for observed outcome"
+  },
+  "separation": [
+    "semantic correctness",
+    "physical execution",
+    "visual legibility",
+    "art direction"
+  ],
+  "promotion": "L2 until actual appropriate test; no overall pass with missing required event"
+}

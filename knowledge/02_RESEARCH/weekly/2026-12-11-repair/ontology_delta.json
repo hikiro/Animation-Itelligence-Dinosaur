@@ -1,0 +1,58 @@
+{
+  "schema_version": "0.3.0-candidate",
+  "merge_policy": "additive; preserve AI-01–07; no production promotion without review",
+  "nodes": [
+    "actor",
+    "object",
+    "environment",
+    "observer",
+    "audience",
+    "goal",
+    "belief",
+    "perception",
+    "decision",
+    "preparation",
+    "action",
+    "contact",
+    "consequence",
+    "settle"
+  ],
+  "relations": [
+    "perceives",
+    "believes",
+    "intends",
+    "appears_to_intend",
+    "observes",
+    "conceals_from",
+    "precedes",
+    "requires",
+    "changes",
+    "preserves",
+    "supports",
+    "contacts",
+    "causes"
+  ],
+  "ir": {
+    "operation": [
+      "action",
+      "edit",
+      "replan",
+      "sequence",
+      "performance",
+      "diagnose"
+    ],
+    "actual_goal": "nullable if unknown",
+    "apparent_goal": "separate",
+    "actor_beliefs": "context",
+    "audience_knowledge": "context",
+    "change_scope": "explicit",
+    "preserve_scope": "explicit",
+    "dependency_exceptions": "documented",
+    "event_graph": "typed pre/postconditions",
+    "style_camera_sound": "separate contextual constraints",
+    "source_ids": "stable provenance",
+    "evidence_grade": "A–D",
+    "validation_level": "L1–L5",
+    "visual_test_status": "UNTESTED unless actually executed"
+  }
+}

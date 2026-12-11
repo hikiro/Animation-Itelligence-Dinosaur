@@ -1,0 +1,307 @@
+{
+  "schema_version": "0.6.0-candidate",
+  "merge_policy": "additive; preserve AI-01–07; HAT-INT-001 and HAT-EDIT-001 remain applicable; candidate rules do not supersede approved requirements",
+  "rules": [
+    {
+      "id": "HAT-ACTING-001",
+      "revision": 1,
+      "domains": [
+        "AI-01",
+        "AI-07",
+        "AI-06"
+      ],
+      "triggers": [
+        "make him sad",
+        "she is furious but stays composed",
+        "he is excited but trying to hide it",
+        "more emotional",
+        "less overacted"
+      ],
+      "meaning": "Separate felt emotion, intensity, display regulation, intended audience reading and chosen behavior.",
+      "context": [
+        "character_baseline",
+        "stimulus",
+        "emotion_or_unknown",
+        "objective",
+        "social_context",
+        "display_goal",
+        "style",
+        "camera_visibility",
+        "locked_action"
+      ],
+      "goal": "Context-appropriate readable performance, not stereotype",
+      "phases": [
+        "establish baseline",
+        "identify stimulus and appraisal",
+        "choose performance strategy",
+        "block primary poses",
+        "layer motivated cues and pauses",
+        "compare alternatives"
+      ],
+      "constraints": [
+        "preserve action mechanics",
+        "allow stillness",
+        "use available body and face channels according to style",
+        "do not claim a unique emotion from an isolated cue"
+      ],
+      "negative": [
+        "universal gesture-to-emotion mapping",
+        "global amplitude scaling",
+        "invented motive",
+        "unmotivated tremor"
+      ],
+      "exceptions": [
+        "deliberate stylization",
+        "suppression or ambiguity",
+        "character-specific expressive habits"
+      ],
+      "implementation": "Existing poses, authored curves, rig constraints and facial controls; no new engine required.",
+      "source_ids": [
+        "HAT-SRC-2004-P5096",
+        "HAT-SRC-2014-623",
+        "HAT-SRC-2021-AM-ACTING"
+      ],
+      "evidence_grade": "B empirical with abstract/full-text limits; C practitioner",
+      "validation": "L2",
+      "qa": "Matched context and baseline; blind viewer categorization plus uncertainty and intensity ratings; preserve contacts and requested action. Untested."
+    },
+    {
+      "id": "HAT-REACT-001",
+      "revision": 1,
+      "domains": [
+        "AI-01",
+        "AI-03",
+        "AI-06"
+      ],
+      "triggers": [
+        "she suddenly realizes",
+        "he processes what she said",
+        "make the reaction believable",
+        "give him a moment"
+      ],
+      "meaning": "Make the information-to-reaction transition intelligible; not a mandatory fixed pause.",
+      "context": [
+        "prior_belief",
+        "stimulus",
+        "perception_access",
+        "updated_belief",
+        "urgency",
+        "existing_pose",
+        "audience_knowledge",
+        "duration"
+      ],
+      "goal": "Readable causal reaction",
+      "phases": [
+        "establish prior state",
+        "present or imply stimulus",
+        "recognition/appraisal",
+        "select response",
+        "settle or continue"
+      ],
+      "constraints": [
+        "reaction follows access to information unless anticipation already established",
+        "hold only if motivated",
+        "preserve ongoing physical constraints"
+      ],
+      "negative": [
+        "reaction before unknown stimulus",
+        "arbitrary fixed-duration pause",
+        "compulsory gaze motion",
+        "gratuitous pose switches"
+      ],
+      "exceptions": [
+        "reflex",
+        "prepared response",
+        "offscreen stimulus established by audio",
+        "intentional nonchronological storytelling"
+      ],
+      "implementation": "Existing timeline markers, poses, eye controls, motion curves; coordinate with locked audio.",
+      "source_ids": [
+        "HAT-SRC-2021-AM-ACTING"
+      ],
+      "evidence_grade": "C practitioner; L2 transfer",
+      "validation": "L2",
+      "qa": "Verify timing of stimulus, information access and response; compare versions without revealing intended emotion; untested."
+    },
+    {
+      "id": "HAT-SUBTEXT-001",
+      "revision": 1,
+      "domains": [
+        "AI-01",
+        "AI-03",
+        "AI-04",
+        "AI-06"
+      ],
+      "triggers": [
+        "he says he's fine but isn't",
+        "she pretends to be happy",
+        "he smiles to reassure her",
+        "make it feel like he means something else"
+      ],
+      "meaning": "Distinguish spoken content, genuine internal state, social display, intended disclosure to audience and witness.",
+      "context": [
+        "dialogue",
+        "internal_state_or_unknown",
+        "social_objective_or_unknown",
+        "listener_knowledge",
+        "audience_knowledge",
+        "reveal_timing",
+        "genre",
+        "style"
+      ],
+      "goal": "Communicate intentional contrast without overexposing it",
+      "phases": [
+        "separate words and inner state",
+        "choose disclosure target",
+        "block social performance",
+        "select optional contextual countercue",
+        "inspect listener and audience interpretations"
+      ],
+      "constraints": [
+        "keep locked dialogue",
+        "preserve ambiguity where directed",
+        "do not invent hidden reason",
+        "avoid cue conflict unless intentional"
+      ],
+      "negative": [
+        "animate every stressed word literally",
+        "automatic shifty eyes to imply deception",
+        "show secret to every character",
+        "overplay covert emotion"
+      ],
+      "exceptions": [
+        "straightforward sincere dialogue",
+        "deliberate suspense",
+        "ambiguous performance"
+      ],
+      "implementation": "Existing facial and body rigs, held poses, gesture layers, shot blocking and audio sync; optional cues only.",
+      "source_ids": [
+        "HAT-SRC-2021-AM-ACTING",
+        "HAT-SRC-2014-623",
+        "HAT-SRC-2005-P5203"
+      ],
+      "evidence_grade": "C practitioner plus B perception evidence; proposed subtext recipe not empirically established",
+      "validation": "L2",
+      "qa": "Matched line with sincere and concealed versions; blinded viewers identify public statement, possible private state and who knows. Untested."
+    },
+    {
+      "id": "HAT-DYAD-001",
+      "revision": 1,
+      "domains": [
+        "AI-01",
+        "AI-02",
+        "AI-03",
+        "AI-06"
+      ],
+      "triggers": [
+        "make the argument feel real",
+        "she comforts him",
+        "they have chemistry",
+        "he listens while she talks"
+      ],
+      "meaning": "Treat interpersonal performance as mutually contingent, not independent loops.",
+      "context": [
+        "participant_ids",
+        "relationship",
+        "each_objective",
+        "speaker_listener_roles",
+        "shared_attention",
+        "distance",
+        "contact_permissions",
+        "turn_taking"
+      ],
+      "goal": "Coherent interaction and social meaning",
+      "phases": [
+        "establish orientation and relationship",
+        "initiating cue",
+        "partner response or deliberate nonresponse",
+        "adaptation",
+        "consequence"
+      ],
+      "constraints": [
+        "respect perception and physical feasibility",
+        "preserve individual timing",
+        "use deliberate overlap or silence",
+        "maintain prop ownership and identity"
+      ],
+      "negative": [
+        "mirror both actors mechanically",
+        "independent repetitive gestures",
+        "reaction without access to cue",
+        "unrequested contact"
+      ],
+      "exceptions": [
+        "synchronized dance",
+        "intentional mirroring",
+        "unresponsive character",
+        "offscreen partner"
+      ],
+      "implementation": "Existing event graph and separate actor tracks with shared event markers; existing constraints when touching.",
+      "source_ids": [
+        "HAT-SRC-2005-P5203",
+        "HAT-SRC-2021-AM-ACTING"
+      ],
+      "evidence_grade": "B abstract-only empirical plus C practice",
+      "validation": "L2",
+      "qa": "Compare intact dyad with mistimed/mirrored counterpart; assess intended relationship and event causality, not universal emotion labels. Untested."
+    },
+    {
+      "id": "HAT-GESTURE-001",
+      "revision": 1,
+      "domains": [
+        "AI-01",
+        "AI-04",
+        "AI-06"
+      ],
+      "triggers": [
+        "make the hand gestures meaningful",
+        "he explains how big it was",
+        "she points out the exit",
+        "stop the repetitive waving"
+      ],
+      "meaning": "Distinguish beat, illustrative, spatial-reference, social and self-regulatory gestures; select meaning where relevant.",
+      "context": [
+        "utterance_or_nonverbal_goal",
+        "referent",
+        "listener",
+        "speech_timing",
+        "gesture_function",
+        "hand_availability",
+        "style",
+        "physical_constraints"
+      ],
+      "goal": "Gestures serve meaning, not only rhythm",
+      "phases": [
+        "identify communicative unit",
+        "select whether gesture needed",
+        "resolve referent and shape/path",
+        "coordinate gesture and speech when applicable",
+        "return or continue"
+      ],
+      "constraints": [
+        "meaningful gesture must match intended referent",
+        "do not imply pointing if pointing is unnecessary",
+        "preserve task contacts",
+        "allow no gesture"
+      ],
+      "negative": [
+        "generic hand waving for every sentence",
+        "contradict literal size or direction unless intentional",
+        "ignore occupied hands"
+      ],
+      "exceptions": [
+        "nonsemantic beat gesture intentionally chosen",
+        "irony",
+        "abstract or culturally specific gestures requiring context"
+      ],
+      "implementation": "Existing pose libraries, hand rigs and timeline sync; choose appropriate authored gesture rather than new model.",
+      "source_ids": [
+        "HAT-CAND-2612.09722",
+        "HAT-SRC-2021-AM-ACTING"
+      ],
+      "evidence_grade": "D preprint candidate + C practitioner; proposed gesture taxonomy engineering design",
+      "validation": "L2",
+      "qa": "Independent semantic alignment check and rhythm check; wrong referent or meaningless replacement fails when semantic gesture is requested; untested."
+    }
+  ]
+}

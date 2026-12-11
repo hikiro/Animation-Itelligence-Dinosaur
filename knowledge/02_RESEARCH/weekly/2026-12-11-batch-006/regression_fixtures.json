@@ -1,0 +1,296 @@
+{
+  "schema_version": "0.6.0-candidate",
+  "fixtures": [
+    {
+      "id": "F006-01",
+      "input": "She is furious but must stay polite.",
+      "expected": {
+        "emotion": "anger",
+        "display_goal": "polite",
+        "suppression": true,
+        "private_reason": null
+      },
+      "visual": "Visible public politeness; restrained anger cue only as context permits.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design; not held-out independently"
+    },
+    {
+      "id": "F006-02",
+      "input": "He says he's fine, but he is devastated.",
+      "expected": {
+        "dialogue": "I'm fine",
+        "internal_state": "devastation",
+        "public_display": "reassurance_or_claim_of_wellbeing",
+        "audience_disclosure": "resolve_from_scene"
+      },
+      "visual": "Dialogue unchanged; performance can contrast words without inventing backstory.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design; not held-out independently"
+    },
+    {
+      "id": "F006-03",
+      "input": "Make her sadness more obvious, not more dramatic.",
+      "expected": {
+        "operation": "edit",
+        "change": "legibility",
+        "preserve": [
+          "intensity",
+          "style",
+          "locked_action"
+        ],
+        "negative": [
+          "global_amplitude_scaling"
+        ]
+      },
+      "visual": "Viewer comprehension improves without automatically increasing gesture amplitude.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design; not held-out independently"
+    },
+    {
+      "id": "F006-04",
+      "input": "She sees the empty chair and realizes he left.",
+      "expected": {
+        "events": [
+          "perceive_empty_chair",
+          "realize_absence",
+          "respond"
+        ],
+        "prior_belief": "resolve",
+        "emotion": null
+      },
+      "visual": "Response follows information access; no invented specific emotion.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design; not held-out independently"
+    },
+    {
+      "id": "F006-05",
+      "input": "He catches the ball before he has time to think.",
+      "expected": {
+        "events": [
+          "perceive_ball",
+          "rapid_catch"
+        ],
+        "response": "reflexive",
+        "mandatory_pause": false
+      },
+      "visual": "No artificially inserted deliberation; contact continuity maintained.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design; not held-out independently"
+    },
+    {
+      "id": "F006-06",
+      "input": "He listens to her apology without responding.",
+      "expected": {
+        "roles": {
+          "he": "listener",
+          "she": "speaker"
+        },
+        "response": "no overt reply",
+        "emotion": null
+      },
+      "visual": "Listener remains socially present or intentionally withdrawn; no invented speech.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design; not held-out independently"
+    },
+    {
+      "id": "F006-07",
+      "input": "They laugh together, but she starts first.",
+      "expected": {
+        "events": [
+          "she_laughs",
+          "he_laughs"
+        ],
+        "relationship": "resolve",
+        "synchrony": "staggered"
+      },
+      "visual": "Ordered onset; shared interaction without mirrored cycles.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design; not held-out independently"
+    },
+    {
+      "id": "F006-08",
+      "input": "She comforts him without touching him.",
+      "expected": {
+        "action": "comfort",
+        "contact_allowed": false,
+        "recipient": "him"
+      },
+      "visual": "Comfort communicated with permitted channels; no hug or hand contact.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design; not held-out independently"
+    },
+    {
+      "id": "F006-09",
+      "input": "He points to the door on his left.",
+      "expected": {
+        "gesture_function": "deictic",
+        "referent": "door",
+        "coordinate_frame": "actor_left"
+      },
+      "visual": "Direction correct in world space, not screen-left by default.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design; not held-out independently"
+    },
+    {
+      "id": "F006-10",
+      "input": "She explains that the fish was tiny.",
+      "expected": {
+        "gesture_function": "illustrative_optional",
+        "semantic_feature": "small size",
+        "referent": "fish"
+      },
+      "visual": "If used, size gesture communicates smallness; not arbitrary sweeping arms.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design; not held-out independently"
+    },
+    {
+      "id": "F006-11",
+      "input": "Let him be still while he talks.",
+      "expected": {
+        "preserve": "speech",
+        "body_motion": "restrained",
+        "mandatory_gesture": false
+      },
+      "visual": "No unnecessary pose changes; allowed speech articulation and minimal motivated movement.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design; not held-out independently"
+    },
+    {
+      "id": "F006-12",
+      "input": "Make the reaction stronger, but don't change the timing.",
+      "expected": {
+        "operation": "edit",
+        "change": "performance_intensity",
+        "preserve": [
+          "event_timing",
+          "camera",
+          "action"
+        ]
+      },
+      "visual": "Timing protected; intensity cue context-sensitive, no global acceleration.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design; not held-out independently"
+    },
+    {
+      "id": "F006-13",
+      "input": "She smiles so he won't realize she is afraid.",
+      "expected": {
+        "internal_state": "fear",
+        "public_display": "smile",
+        "social_objective": "conceal_fear_from_him",
+        "audience_knowledge": "resolve"
+      },
+      "visual": "Smile remains plausible for listener; optional audience cue calibrated to reveal goal.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design; not held-out independently"
+    },
+    {
+      "id": "F006-14",
+      "input": "He's nervous about public speaking, but he's an experienced performer.",
+      "expected": {
+        "emotion": "nervousness",
+        "character_baseline": "experienced speaker",
+        "display_goal": "resolve",
+        "negative": [
+          "mandatory_shaking"
+        ]
+      },
+      "visual": "Nervousness not equated with incompetent speech or tremor.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design; not held-out independently"
+    },
+    {
+      "id": "F006-15",
+      "input": "Make them argue like two people who still care about each other.",
+      "expected": {
+        "interaction": "argument",
+        "relationship": "mutual_care",
+        "individual_goals": "resolve",
+        "negative": [
+          "automatic_aggression"
+        ]
+      },
+      "visual": "Opposing goals and relational concern readable; partner reactions contingent.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design; not held-out independently"
+    },
+    {
+      "id": "F006-16",
+      "input": "She doesn't notice that he's upset.",
+      "expected": {
+        "actor": "she",
+        "observer_knowledge": "unaware_of_his_distress",
+        "other_internal_state": "upset",
+        "audience_knowledge": "resolve"
+      },
+      "visual": "No reaction requiring knowledge she lacks.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design; not held-out independently"
+    },
+    {
+      "id": "F006-17",
+      "input": "He says 'over there' while carrying two boxes.",
+      "expected": {
+        "gesture_function": "deictic_optional",
+        "hand_availability": "occupied",
+        "preserve": [
+          "grip",
+          "support"
+        ],
+        "referent": "resolve"
+      },
+      "visual": "Use permitted gaze/head or no gesture; no released or duplicated boxes.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design; not held-out independently"
+    },
+    {
+      "id": "F006-18",
+      "input": "Make the scene tense without making anyone angry.",
+      "expected": {
+        "scene_goal": "tension",
+        "prohibited_inference": "anger",
+        "channels": [
+          "blocking",
+          "timing",
+          "attention",
+          "sound_if_allowed"
+        ]
+      },
+      "visual": "Tension does not require anger or aggressive movement.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design; not held-out independently"
+    },
+    {
+      "id": "F006-19",
+      "input": "The robot hesitates before entering.",
+      "expected": {
+        "actor": "robot",
+        "events": [
+          "hesitation",
+          "enter"
+        ],
+        "body_plan": "resolve_robot_rig",
+        "emotion": null
+      },
+      "visual": "Express delay/decision through appropriate mechanical controls; no assumed human brow or joints.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design; not held-out independently"
+    },
+    {
+      "id": "F006-20",
+      "input": "Make him react to her offscreen voice.",
+      "expected": {
+        "stimulus": "offscreen_voice",
+        "perception_channel": "audio",
+        "events": [
+          "hear",
+          "respond"
+        ],
+        "visual_gaze": "optional_contextual"
+      },
+      "visual": "Audio timing precedes reaction; no need to show speaker or force head turn.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design; not held-out independently"
+    }
+  ]
+}

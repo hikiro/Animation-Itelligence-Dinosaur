@@ -14,3 +14,6 @@ Separate evidence grade A–D and project L1–L5. The local repair bundle's bou
 - [Ontology delta](ontology_delta.json)
 - [Executed QA report](QA_REPORT.md)
 - Scoped-edit visual fixture passed on synthetic geometry only; actual production validation remains untested. Local executable package distributed separately.
+
+## Continuation
+- [Acceleration batch 005](../2026-12-11-batch-005/INDEX.md): action-language, role binding, contextual perception counterevidence, R004 gait lesson and 16 new untested regression fixtures.

@@ -9,3 +9,6 @@ Purpose: make human direction easier across actions, not develop another gait en
 LoFA's compact representation is not an anatomy validator. Keep local joint-axis and support constraints. Controlled intention discrimination does not imply reliable everyday intention decoding; use context and verify viewer interpretation. No approved rules superseded.
 ## Access and deduplication
 Compared prior repair index and current batch stable identifiers. Full V8 archive not audited; no claim complete deduplication. No new production breakdown admitted in this focused batch. Publisher full text for Rutkowska blocked; PubMed abstract inspected. No independent reproduction. Main merge awaits V8 audit, manifest and canonical logs. Next: role/prop binding, unseen instruction benchmark, matched performance/camera/audio examples; no extra gait refinement.
+
+## Continuation
+- [Batch 006 — acting, emotion and subtext](../2026-12-11-batch-006/INDEX.md): four foundational sources, one provisional preprint candidate, five experimental rules and twenty untested regression scenarios.

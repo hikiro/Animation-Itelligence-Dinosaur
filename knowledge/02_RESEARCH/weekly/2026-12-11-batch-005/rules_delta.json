@@ -1,0 +1,263 @@
+{
+  "schema_version": "0.5.0-candidate",
+  "merge_policy": "stable IDs; review proposed revisions; no silent promotion",
+  "rules": [
+    {
+      "id": "HAT-IR-001",
+      "revision": 1,
+      "domains": [
+        "AI-01",
+        "AI-05"
+      ],
+      "triggers": [
+        "make him stumble",
+        "make her walk slowly then stop",
+        "make it more energetic"
+      ],
+      "meaning": "Separate desired story and performance from implementation",
+      "context": [
+        "body_plan",
+        "initial_state",
+        "style",
+        "goal",
+        "locked_channels"
+      ],
+      "goal": "editable action plan",
+      "phases": [
+        "resolve context",
+        "plan ordered state changes",
+        "specify key pose and contact constraints",
+        "select existing implementation",
+        "verify"
+      ],
+      "constraints": [
+        "preserve intended action and style",
+        "explicit joint limits where necessary",
+        "relative spatial relations",
+        "state continuity"
+      ],
+      "negative": [
+        "do not invent frame numbers or joint angles",
+        "do not substitute an effect for an action"
+      ],
+      "exceptions": [
+        "explicit impossible/stylized physics"
+      ],
+      "implementation": "Existing rigs, FK/IK, constraints and animation clips; native code only when appropriate",
+      "source_ids": [
+        "HAT-SRC-2612.14280",
+        "HAT-GAIT-001"
+      ],
+      "evidence_grade": "B provisional",
+      "validation": "L2",
+      "qa": "Inspect action order, intermediate joint direction, state continuity; rendered motion UNTESTED"
+    },
+    {
+      "id": "HAT-BIND-001",
+      "revision": 1,
+      "domains": [
+        "AI-01",
+        "AI-02",
+        "AI-06"
+      ],
+      "triggers": [
+        "give her the cup",
+        "swap their bags",
+        "help him stand",
+        "catch the falling object"
+      ],
+      "meaning": "Bind roles and props through explicit interactions",
+      "context": [
+        "actor_ids",
+        "recipient_ids",
+        "object_ids",
+        "initial_possession",
+        "geometry",
+        "affordance"
+      ],
+      "goal": "correct actor-target action and ownership transition",
+      "phases": [
+        "identify participants",
+        "approach or prepare",
+        "contact",
+        "transfer/support",
+        "release or settle"
+      ],
+      "constraints": [
+        "source and target are distinct when required",
+        "ownership updates at completed transfer",
+        "maintain identity through occlusion",
+        "causal contact"
+      ],
+      "negative": [
+        "no object duplication",
+        "no role swap",
+        "no skipped contact"
+      ],
+      "exceptions": [
+        "explicit magical transfer or deliberate misdirection"
+      ],
+      "implementation": "Existing prop attachment constraints, animation state machine, occlusion handling",
+      "source_ids": [
+        "HAT-SRC-2612.13992"
+      ],
+      "evidence_grade": "B provisional",
+      "validation": "L2",
+      "qa": "Check each required event and binding independently; visual UNTESTED"
+    },
+    {
+      "id": "HAT-QA-006",
+      "revision": 1,
+      "domains": [
+        "AI-06"
+      ],
+      "triggers": [
+        "looks good but wrong",
+        "something is missing",
+        "did it actually happen"
+      ],
+      "meaning": "Separate appearance from action satisfaction",
+      "context": [
+        "original direction",
+        "required_events",
+        "reference_ids",
+        "locked_style",
+        "observed_render"
+      ],
+      "goal": "event-level evaluation rather than aggregate-only scoring",
+      "phases": [
+        "record expected facts before render",
+        "inspect each event",
+        "check identity, role, ordering, contact and spatial/physical continuity",
+        "record failures"
+      ],
+      "constraints": [
+        "not observed is unknown",
+        "critical failed event blocks approval",
+        "style-appropriate physics",
+        "human review for ambiguous perception"
+      ],
+      "negative": [
+        "no averaging away missing required events",
+        "no claim of render inspection without evidence"
+      ],
+      "exceptions": [
+        "intentional offscreen events must be defined and evidenced by consequence"
+      ],
+      "implementation": "Existing render inspection, event markers and human review",
+      "source_ids": [
+        "HAT-SRC-2612.13992",
+        "HAT-GAIT-001"
+      ],
+      "evidence_grade": "B provisional",
+      "validation": "L2",
+      "qa": "Injected missing event must fail; uninspected event unknown; actual rendered cases UNTESTED"
+    },
+    {
+      "id": "HAT-INT-001",
+      "revision": 2,
+      "supersedes_candidate_revision": 1,
+      "domains": [
+        "AI-01",
+        "AI-03",
+        "AI-06"
+      ],
+      "triggers": [
+        "reluctantly",
+        "pretend",
+        "without being noticed",
+        "she realizes"
+      ],
+      "meaning": "Model intended action, subtext, viewer and character knowledge independently",
+      "context": [
+        "actor_goal",
+        "apparent_goal",
+        "competing_goal",
+        "observer_knowledge",
+        "audience_knowledge",
+        "setting",
+        "prior_beat"
+      ],
+      "goal": "appropriate legibility or intentional ambiguity",
+      "phases": [
+        "resolve context",
+        "choose available cues",
+        "stage and time clues",
+        "verify interpretation"
+      ],
+      "constraints": [
+        "unknown motive stays unknown",
+        "separate actor and audience perspective",
+        "use context and staging when subtle motion is insufficient"
+      ],
+      "negative": [
+        "no universal gesture-to-emotion mapping",
+        "no assumption subtle kinematics always communicate intent"
+      ],
+      "exceptions": [
+        "suspense, concealment, deliberate misdirection"
+      ],
+      "implementation": "Existing key poses, blocking, camera, gaze and audio cues as contextually appropriate",
+      "source_ids": [
+        "HAT-FOUND-2013-001",
+        "HAT-SRC-2016-37036",
+        "HAT-SRC-2021-821"
+      ],
+      "evidence_grade": "B provisional",
+      "validation": "L2",
+      "qa": "Blinded matched-shot viewer interpretation; visual UNTESTED"
+    },
+    {
+      "id": "HAT-GAIT-001",
+      "revision": 1,
+      "domains": [
+        "AI-01",
+        "AI-02",
+        "AI-06"
+      ],
+      "triggers": [
+        "walk naturally",
+        "elbows bend wrong",
+        "feet slide"
+      ],
+      "meaning": "Validate anatomy separately from action semantics",
+      "context": [
+        "body_plan",
+        "local_axes",
+        "terrain",
+        "speed",
+        "style",
+        "reference_motion"
+      ],
+      "goal": "context-appropriate walking and correctly articulated limbs",
+      "phases": [
+        "retrieve measured reference where available",
+        "resolve joint axes and contact phases",
+        "solve coordinated locomotion",
+        "inspect rendered joints"
+      ],
+      "constraints": [
+        "correct local elbow and knee bend",
+        "contralateral arm-leg coordination for ordinary biped walk",
+        "stance contact stability",
+        "segment length",
+        "preserve unrelated channels in revisions"
+      ],
+      "negative": [
+        "no blindly mirrored flexion signs",
+        "no universal gait numbers",
+        "no equivalence of connected joints and anatomical validity"
+      ],
+      "exceptions": [
+        "intentional unusual gait, injury, carrying, nonhuman or stylized body plan"
+      ],
+      "implementation": "Existing reference clips and rig constraints; avoid building a custom gait engine",
+      "source_ids": [
+        "HAT-GAIT-001"
+      ],
+      "evidence_grade": "C/D mixed clinical overview and prior synthetic fixture",
+      "validation": "L3 geometry/L4 sampled pose inspection only for R004; rule generalization L2",
+      "qa": "R004 prior reported 120 frames, zero reverse bends or stance drift; measured human-motion and production tests UNTESTED"
+    }
+  ]
+}

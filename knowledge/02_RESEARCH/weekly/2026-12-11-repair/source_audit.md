@@ -1,0 +1,9 @@
+# 2026-12-11 source access audit
+Canonical SOURCE_LEDGER.md SRC-001–016 was inspected: none of the four research IDs in this patch were listed there. Full archive deduplication remains pending.
+- arXiv:2612.15464 https://arxiv.org/abs/2612.15464 — indexed abstract and indexed paper excerpts p.4 Fig.3 and supplement p.17 Fig.S8 corroborate instruction contrast and support-contact failure. Direct abstract and HTML opens failed. D provisional; no numerical claims.
+- arXiv:2612.08816 https://arxiv.org/abs/2612.08816 — indexed title/author/abstract, p.1 framing. Direct opens failed. D.
+- arXiv:2612.06159 https://arxiv.org/abs/2612.06159 — indexed title/abstract and identifier corroborated; direct opens failed. D.
+- LatentDance https://yyang181.github.io/LatentDance/ and https://sa2026.conference-schedule.org/presentation/?id=papers_1259&sess=sess129 — indexed title/author and conference metadata corroborated; DOI/project opens failed. Earlier B grade not retained as fully audited; D pending direct review.
+- Production candidate https://www.youtube.com/watch?v=8g2HRzXs8FM — December 9 indexed metadata describes Abby Boyce's Lilith shot progression in Steps with reference, blocking, animation and final render. Direct video open failed; no frames/timestamps observed; not admitted.
+- Older foundation https://publications.ri.cmu.edu/legibility-and-predictability-of-robot-motion — institutional abstract and bibliographic record directly inspected, HRI 2013 pp.301–308. D for limited review, not a new paper. Authors report empirical support, not independently reproduced.
+Exact publication dates and full author lists for preprints carried from previous report, not independently reverified. No claimed full-text audit or source-video inspection. Update canonical access and source ledgers only after merging reviewed patch.

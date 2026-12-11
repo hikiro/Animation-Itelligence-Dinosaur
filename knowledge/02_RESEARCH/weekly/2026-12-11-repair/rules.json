@@ -1,0 +1,32 @@
+{
+  "HAT-EDIT-001": {
+    "domain": "AI-01/AI-06",
+    "goal": "scoped revision",
+    "evidence": "D; 2612.15464; abstract/search excerpts only",
+    "qa": "Compare baseline channels outside edit mask; verify edited joint and dependencies in rendered frames."
+  },
+  "HAT-PLAN-001": {
+    "domain": "AI-01/AI-02",
+    "goal": "causal replan",
+    "evidence": "D; 2612.08816; abstract/search excerpts only",
+    "qa": "Prefix unchanged; inspect decision before redirect, contacts and velocity continuity."
+  },
+  "HAT-ACT-001": {
+    "domain": "AI-01/AI-02",
+    "goal": "feasible action chain",
+    "evidence": "D; 2612.06159; abstract/search excerpts only",
+    "qa": "Verify ordering, grip, support, object attachment and collision in rendered evidence."
+  },
+  "HAT-INT-001": {
+    "domain": "AI-01/AI-03/AI-06",
+    "goal": "separate physical action, actual goal, apparent goal and audience knowledge",
+    "evidence": "L2 design; Dragan et al. HRI 2013 abstract supports goal legibility, not proposed acting cues",
+    "qa": "Compare same action in neutral, reluctant, pretend and concealed versions; blinded viewers identify intended meaning; no universal acting stereotype."
+  },
+  "HAT-DIAG-001": {
+    "domain": "AI-06",
+    "goal": "diagnose existing shot before changing it",
+    "evidence": "L2 project safeguard",
+    "qa": "Record observable defect, root cause hypothesis, protected scope and matched before/after evidence."
+  }
+}

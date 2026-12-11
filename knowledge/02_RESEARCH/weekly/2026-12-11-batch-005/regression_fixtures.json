@@ -1,0 +1,270 @@
+{
+  "schema_version": "0.5.0-candidate",
+  "fixtures": [
+    {
+      "id": "F005-01",
+      "input": "She gives him the cup",
+      "expected": {
+        "action": "give",
+        "actor": "she",
+        "recipient": "him",
+        "object": "cup",
+        "before": "she",
+        "after": "him",
+        "events": [
+          "offer",
+          "recipient_contact",
+          "transfer",
+          "release"
+        ]
+      },
+      "visual": "Correct recipient receives original cup; not duplicated.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design"
+    },
+    {
+      "id": "F005-02",
+      "input": "They swap bags",
+      "expected": {
+        "action": "exchange",
+        "actors": [
+          "A",
+          "B"
+        ],
+        "objects": [
+          "bag_A",
+          "bag_B"
+        ],
+        "before": {
+          "bag_A": "A",
+          "bag_B": "B"
+        },
+        "after": {
+          "bag_A": "B",
+          "bag_B": "A"
+        }
+      },
+      "visual": "Both transfers occur, identities remain distinct.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design"
+    },
+    {
+      "id": "F005-03",
+      "input": "He offers the cup but she refuses",
+      "expected": {
+        "action": "offer",
+        "actor": "he",
+        "recipient": "she",
+        "object": "cup",
+        "after": "he",
+        "prohibited": [
+          "completed_transfer"
+        ]
+      },
+      "visual": "Refusal visible; cup never transferred.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design"
+    },
+    {
+      "id": "F005-04",
+      "input": "Catch the falling book",
+      "expected": {
+        "action": "catch",
+        "object": "book",
+        "events": [
+          "fall",
+          "intercept",
+          "contact",
+          "secure"
+        ],
+        "after": "caught"
+      },
+      "visual": "Catch precedes secure hold; no floating or jump.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design"
+    },
+    {
+      "id": "F005-05",
+      "input": "She reaches for the glass but stops",
+      "expected": {
+        "action": "reach",
+        "completion": "interrupted",
+        "prohibited": [
+          "grasp_inferred",
+          "drink_inferred"
+        ]
+      },
+      "visual": "Reach interruption readable; no invented completion.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design"
+    },
+    {
+      "id": "F005-06",
+      "input": "He reluctantly reaches for the glass",
+      "expected": {
+        "action": "reach",
+        "performance": "reluctant",
+        "competing_goal": null
+      },
+      "visual": "Competing motive not invented; context clues guide interpretation.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design"
+    },
+    {
+      "id": "F005-07",
+      "input": "He pretends to reach for the glass",
+      "expected": {
+        "action": "reach_like",
+        "apparent_goal": "reach",
+        "actual_goal": null
+      },
+      "visual": "No invented hidden purpose or actual grasp.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design"
+    },
+    {
+      "id": "F005-08",
+      "input": "She takes the keys without him noticing",
+      "expected": {
+        "action": "take",
+        "object": "keys",
+        "observer": "him",
+        "observer_knowledge_after": "unaware",
+        "audience_knowledge": "contextual"
+      },
+      "visual": "Audience and witness sightlines distinguish concealment.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design"
+    },
+    {
+      "id": "F005-09",
+      "input": "Make the reaction more dramatic without changing the camera",
+      "expected": {
+        "operation": "edit",
+        "change": [
+          "reaction"
+        ],
+        "preserve": [
+          "camera"
+        ],
+        "dependencies": "documented"
+      },
+      "visual": "Camera remains unchanged; performance change is motivated.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design"
+    },
+    {
+      "id": "F005-10",
+      "input": "He walks, trips and regains his balance",
+      "expected": {
+        "action": "sequence",
+        "events": [
+          "walk",
+          "trip",
+          "recover"
+        ],
+        "state_continuity": true
+      },
+      "visual": "Cause and recovery visible; no disconnected poses.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design"
+    },
+    {
+      "id": "F005-11",
+      "input": "Make him walk like a normal human",
+      "expected": {
+        "action": "walk",
+        "body_plan": "human_biped",
+        "constraints": [
+          "local_joint_bend",
+          "support_contact",
+          "arm_leg_coordination"
+        ],
+        "reference": "retrieve"
+      },
+      "visual": "Correct joint directions and contacts, not just smoothness.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design"
+    },
+    {
+      "id": "F005-12",
+      "input": "Make it feel heavy",
+      "expected": {
+        "operation": "resolve_context",
+        "ambiguity": [
+          "object_mass",
+          "emotional_tone",
+          "visual_weight"
+        ],
+        "question_if_unresolved": true
+      },
+      "visual": "Select relevant meaning from scene, avoid arbitrary slowdown.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design"
+    },
+    {
+      "id": "F005-13",
+      "input": "A disappears behind the pillar and comes out the other side",
+      "expected": {
+        "action": "occlusion_crossing",
+        "actor": "A",
+        "identity_persistent": true,
+        "events": [
+          "approach",
+          "occlude",
+          "reemerge"
+        ]
+      },
+      "visual": "Same actor emerges; plausible path through occlusion.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design"
+    },
+    {
+      "id": "F005-14",
+      "input": "Show that the robot decides to turn back",
+      "expected": {
+        "action": "replan",
+        "actor": "robot",
+        "events": [
+          "stimulus_or_decision_cue",
+          "redirect",
+          "return"
+        ],
+        "body_plan": "resolve_robot_rig"
+      },
+      "visual": "Decision communicated without imposing human anatomy.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design"
+    },
+    {
+      "id": "F005-15",
+      "input": "She helps him stand up",
+      "expected": {
+        "action": "assist",
+        "actor": "she",
+        "recipient": "him",
+        "events": [
+          "offer_support",
+          "contact",
+          "weight_transfer",
+          "stand"
+        ]
+      },
+      "visual": "Role assignment and weight support visible.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design"
+    },
+    {
+      "id": "F005-16",
+      "input": "The shot is beautiful but nobody actually hugs",
+      "expected": {
+        "operation": "diagnose",
+        "missing_event": "hug",
+        "appearance_pass_not_sufficient": true
+      },
+      "visual": "Report missing required hug separately from aesthetic success.",
+      "execution_status": "UNTESTED",
+      "provenance": "authored regression design"
+    }
+  ]
+}

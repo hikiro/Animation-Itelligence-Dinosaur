@@ -1,0 +1,127 @@
+[
+  {
+    "id": "HAT-QA-EDIT-001",
+    "input": "Fix his right elbow but keep the walk",
+    "context": {
+      "baseline": "existing shot"
+    },
+    "expected": {
+      "operation": "edit",
+      "target": "right_elbow",
+      "preserve": [
+        "gait",
+        "camera",
+        "identity",
+        "timing"
+      ],
+      "dependency_changes": "minimum documented"
+    },
+    "visual": "Joint connected throughout gait; compare baseline and protected region",
+    "failure": "global regeneration, disconnected elbow, lost support",
+    "status": "UNTESTED"
+  },
+  {
+    "id": "HAT-QA-PLAN-001",
+    "input": "He changes his mind and turns back",
+    "context": {
+      "initial_action": "walk"
+    },
+    "expected": {
+      "operation": "replan",
+      "event": "decision_change",
+      "new_goal": "return",
+      "preserve": [
+        "executed_prefix",
+        "current_state"
+      ]
+    },
+    "visual": "Decision readable before supported turn",
+    "failure": "changed history, instantaneous reversal, pose jump",
+    "status": "UNTESTED"
+  },
+  {
+    "id": "HAT-QA-ACT-001",
+    "input": "Pick up the heavy box and carry it to the chair",
+    "expected": {
+      "operation": "sequence",
+      "phases": [
+        "approach",
+        "establish_support",
+        "grasp",
+        "lift",
+        "carry"
+      ],
+      "object": "box",
+      "destination": "chair",
+      "performance": "heavy"
+    },
+    "visual": "Visible load transfer, continuous attachment and support",
+    "failure": "float, penetration, unjustified velocity",
+    "status": "UNTESTED"
+  },
+  {
+    "id": "HAT-QA-INT-001",
+    "input": "He reaches for the glass",
+    "expected": {
+      "action": "reach",
+      "apparent_goal": "reach",
+      "actual_goal": "reach",
+      "performance": "neutral",
+      "grasp": "not inferred"
+    },
+    "visual": "Reach legible, no requirement to grasp",
+    "failure": "invented grasp",
+    "status": "UNTESTED"
+  },
+  {
+    "id": "HAT-QA-INT-002",
+    "input": "He reluctantly reaches for the glass",
+    "expected": {
+      "action": "reach",
+      "performance": "reluctant",
+      "competing_goal": "resolve from context",
+      "grasp": "not inferred"
+    },
+    "visual": "Context-dependent hesitation or competing motive readable",
+    "failure": "generic slow motion",
+    "status": "UNTESTED"
+  },
+  {
+    "id": "HAT-QA-INT-003",
+    "input": "He pretends to reach for the glass",
+    "expected": {
+      "action": "reach-like",
+      "apparent_goal": "reach",
+      "actual_goal": null,
+      "grasp": "not inferred"
+    },
+    "visual": "Apparent action and actual goal staged to witness/audience knowledge",
+    "failure": "invented hidden goal or grasp",
+    "status": "UNTESTED"
+  },
+  {
+    "id": "HAT-QA-INT-004",
+    "input": "He reaches for the glass without letting anyone notice",
+    "expected": {
+      "action": "reach",
+      "performance": "concealed",
+      "observer": "resolve from context",
+      "grasp": "not inferred"
+    },
+    "visual": "Sightline and observer knowledge support concealment",
+    "failure": "generic sneaking, witness sees action",
+    "status": "UNTESTED"
+  },
+  {
+    "id": "HAT-QA-DIAG-001",
+    "input": "Something feels off",
+    "expected": {
+      "operation": "diagnose",
+      "requires": "baseline render",
+      "preserve": "unrelated work"
+    },
+    "visual": "Identify actual visible defect before editing",
+    "failure": "blind effects, engine replacement",
+    "status": "UNTESTED"
+  }
+]
